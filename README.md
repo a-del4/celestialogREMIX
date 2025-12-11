@@ -1,4 +1,4 @@
-# CelestiaLog
+# CelestiaLog REMIX
 
 **Track your nightly skywatching with ease.**
 
