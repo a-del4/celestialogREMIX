@@ -18,7 +18,8 @@ form.addEventListener('submit', async (e) => {
         notes: document.getElementById('notes').value,
         location: document.getElementById('location').value,
         date: document.getElementById('date').value,
-        time: document.getElementById('time').value
+        time: document.getElementById('time').value,
+        timezone: document.getElementById('timezone').value
     };
 
     try {
@@ -77,7 +78,7 @@ async function loadObservations() {
                 <div class="entry-datetime">
                     <span>📍 ${obs.location}</span>
                     <span>👁️ ${formatDate(obs.date)}</span>
-                    <span>🕐 ${formatTime(obs.time)}</span>
+                    <span>🕐 ${formatTime(obs.time)}${obs.timezoneAbbr ? ' ' + obs.timezoneAbbr : ''}${obs.utcTime ? ' • ' + obs.utcTime + ' UTC' : ''}</span>
                 </div>
             </div>
         `).join('');
@@ -109,6 +110,21 @@ function editEntry(id) {
                         <input type="text" id="edit-location-${id}" value="${obs.location}" placeholder="Location" required>
                         <input type="date" id="edit-date-${id}" value="${obs.date}" required>
                         <input type="time" id="edit-time-${id}" value="${obs.time}" required>
+                        <select id="edit-timezone-${id}" required>
+                            <option value="">Select timezone...</option>
+                            <option value="Africa/Johannesburg" ${obs.timezone === 'Africa/Johannesburg' ? 'selected' : ''}>Africa/Johannesburg</option>
+                            <option value="America/Chicago" ${obs.timezone === 'America/Chicago' ? 'selected' : ''}>America/Chicago</option>
+                            <option value="America/Los_Angeles" ${obs.timezone === 'America/Los_Angeles' ? 'selected' : ''}>America/Los_Angeles</option>
+                            <option value="America/New_York" ${obs.timezone === 'America/New_York' ? 'selected' : ''}>America/New_York</option>
+                            <option value="America/Sao_Paulo" ${obs.timezone === 'America/Sao_Paulo' ? 'selected' : ''}>America/Sao_Paulo</option>
+                            <option value="Asia/Kolkata" ${obs.timezone === 'Asia/Kolkata' ? 'selected' : ''}>Asia/Kolkata</option>
+                            <option value="Asia/Shanghai" ${obs.timezone === 'Asia/Shanghai' ? 'selected' : ''}>Asia/Shanghai</option>
+                            <option value="Asia/Tokyo" ${obs.timezone === 'Asia/Tokyo' ? 'selected' : ''}>Asia/Tokyo</option>
+                            <option value="Australia/Perth" ${obs.timezone === 'Australia/Perth' ? 'selected' : ''}>Australia/Perth</option>
+                            <option value="Australia/Sydney" ${obs.timezone === 'Australia/Sydney' ? 'selected' : ''}>Australia/Sydney</option>
+                            <option value="Europe/Berlin" ${obs.timezone === 'Europe/Berlin' ? 'selected' : ''}>Europe/Berlin</option>
+                            <option value="Europe/London" ${obs.timezone === 'Europe/London' ? 'selected' : ''}>Europe/London</option>
+                        </select>
                         <div class="edit-actions">
                             <button class="save-edit-btn" onclick="updateEntry('${id}')">Save</button>
                             <button class="cancel-edit-btn" onclick="loadObservations()">Close</button>
@@ -127,9 +143,10 @@ async function updateEntry(id) {
     const location = document.getElementById(`edit-location-${id}`).value;
     const date = document.getElementById(`edit-date-${id}`).value;
     const time = document.getElementById(`edit-time-${id}`).value;
+    const timezone = document.getElementById(`edit-timezone-${id}`).value;
 
     // Validate all fields are filled
-    if (!astronomicalObject || !objectType || !notes || !location || !date || !time) {
+    if (!astronomicalObject || !objectType || !notes || !location || !date || !time || !timezone) {
         alert('Please fill in all fields');
         return;
     }
@@ -140,7 +157,8 @@ async function updateEntry(id) {
         notes,
         location,
         date,
-        time
+        time,
+        timezone
     };
 
     try {

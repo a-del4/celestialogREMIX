@@ -21,6 +21,8 @@ model Observation {
   location        String
   date            String
   time            String
+  timezone        String?
+  utcTime         String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
